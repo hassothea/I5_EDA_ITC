@@ -170,21 +170,28 @@ window.Quarto = {
 <div id="cell-5" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<ul>
+<li>Perform PCA on the <code>Iris</code> dataset. How many percent of variance of the data can be explained by the first 3 PCs.</li>
+<li>Create 3d scatterplot of the first 3 PCs of the data and colored them according to the cluster labels obtained from GMM above.</li>
+</ul>
+<div id="cell-7" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p><strong>B.</strong> Perform GMM on <code>Iris</code> data but this time using <code>n_components = 1,2,...,10</code>.</p>
 <ul>
 <li>Compute the <code>score, AIC</code> and <code>BIC</code> at each number of component.</li>
 <li>What is the optimal number of component.</li>
 </ul>
-<div id="cell-7" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><strong>C.</strong> With the optimal number of components from question <strong>B</strong>, perform GMM on <code>Iris</code> data using different options of <code>covariance_type</code> from the list [‘full’, ‘tied’, ‘diag’, ‘spherical’]. In each case, compute the score associated to each variance type. Comment.</p>
 <div id="cell-9" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>D.</strong> Repeat question <strong>B</strong> and <strong>C</strong> on a simulated data from the <a href="https://hassothea.github.io/EDA_ITC/TPs/TP5_Clustering.html">previous <code>TP5</code></a>. How is GMM’s result compared to Kmeans or Hierarchical clustering?</p>
+<p><strong>C.</strong> With the optimal number of components from question <strong>B</strong>, perform GMM on <code>Iris</code> data using different options of <code>covariance_type</code> from the list [‘full’, ‘tied’, ‘diag’, ‘spherical’]. In each case, compute the score associated to each variance type. Comment.</p>
 <div id="cell-11" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>D.</strong> Repeat question <strong>B</strong> and <strong>C</strong> on a simulated data from the <a href="https://hassothea.github.io/EDA_ITC/TPs/TP5_Clustering.html">previous <code>TP5</code></a>. How is GMM’s result compared to Kmeans or Hierarchical clustering?</p>
+<div id="cell-13" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="em-algorithm" class="level2">
@@ -203,8 +210,8 @@ window.Quarto = {
 <li>Compute <code>score</code>, <code>AIC</code> and <code>BIC</code> for each <span class="math inline">\(K\)</span> (you may need to write your own function for that). What is the optimal number of components?</li>
 <li>Visualize your estimated density.</li>
 </ul>
-<div id="cell-16" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-18" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>C. Image Segmentation.</strong></p>
 <ul>
@@ -213,8 +220,8 @@ window.Quarto = {
 <li>Assign each pixel to a component and reshape the segmented image back into its original shape.</li>
 <li>Display the original and segmented images side by side. Comment.</li>
 </ul>
-<div id="cell-18" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-20" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># To do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="further-readings" class="level1">
