@@ -227,12 +227,39 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <ul>
 <li><a href="#/motivation" id="/toc-motivation"><span class="header-section-number">1</span> Motivation</a></li>
 <li><a href="#/from-ca-to-mca-1" id="/toc-from-ca-to-mca-1"><span class="header-section-number">2</span> From CA to MCA</a></li>
-<li><a href="#/mca-via-the-complete-disjunctive-table" id="/toc-mca-via-the-complete-disjunctive-table"><span class="header-section-number">3</span> MCA via the Complete Disjunctive Table</a></li>
-<li><a href="#/mca-through-svd" id="/toc-mca-through-svd"><span class="header-section-number">4</span> MCA through SVD</a></li>
-<li><a href="#/interpreting-the-mca-map" id="/toc-interpreting-the-mca-map"><span class="header-section-number">5</span> Interpreting the MCA Map</a></li>
-<li><a href="#/contributions-and-quality-of-representation" id="/toc-contributions-and-quality-of-representation"><span class="header-section-number">6</span> Contributions and Quality of Representation</a></li>
+<li><a href="#/mca-through-svd" id="/toc-mca-through-svd"><span class="header-section-number">3</span> MCA through SVD</a></li>
+<li><a href="#/interpreting-the-mca-map" id="/toc-interpreting-the-mca-map"><span class="header-section-number">4</span> Interpreting the MCA Map</a></li>
+<li><a href="#/contributions-and-quality-of-representation" id="/toc-contributions-and-quality-of-representation"><span class="header-section-number">5</span> Contributions and Quality of Representation</a></li>
 </ul>
 </nav>
+</section>
+<section class="slide level2">
+
+<h3 id="helpful-resources">Helpful resources</h3>
+<div style="font-size: 80%">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><span class="light-red"><i class="fa-brands fa-youtube" aria-label="youtube"></i></span> <a href="https://www.youtube.com/watch?v=gZ_7WWEVlTg&amp;list=PLnZgp6epRBbTVjKd_-KPhaGWLE7K7InL6" target="_blank">Multiple Correspondence Analysis by François Husson.</a></li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./img/MCA_youtube.png" class="quarto-figure quarto-figure-center" style="width:95.0%"></p>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><span class="light-red"><i class="fa-solid fa-paper" aria-label="paper"></i></span> <a href="https://personal.utdallas.edu/~herve/Abdi-MCA2007-pretty.pdf" target="_blank">Multiple Correspondence Analysis by Hervé Abdi &amp; Dominique Valentin</a></li>
+</ul>
+<div class="vspace" style="--space: -30px">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./img/MCA_paper.png" class="quarto-figure quarto-figure-center" style="width:95.0%"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</div>
 </section>
 <section>
 <section id="motivation" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="1">
@@ -259,12 +286,12 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <section class="slide level2">
 
 <h3 id="uci-adult-dataset"><a href="https://archive.ics.uci.edu/dataset/2/adult" target="_blank">UCI Adult dataset</a></h3>
-<div style="font-size: 85%">
+<div style="font-size: 80%">
 <ul>
 <li class="fragment">Consider the following variables:</li>
 </ul>
 <div class="fragment" style="font-size: 70%">
-<div id="64156b60" class="cell" data-execution_count="2">
+<div id="54492f4c" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 <style scoped="">
@@ -285,7 +312,6 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <thead>
 <tr class="header" style="text-align: right;">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">age</th>
 <th data-quarto-table-cell-role="th">workclass</th>
 <th data-quarto-table-cell-role="th">education</th>
 <th data-quarto-table-cell-role="th">marital.status</th>
@@ -296,7 +322,6 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">32559</th>
-<td>58</td>
 <td>Private</td>
 <td>HS-grad</td>
 <td>Widowed</td>
@@ -305,7 +330,6 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">32560</th>
-<td>22</td>
 <td>Private</td>
 <td>HS-grad</td>
 <td>Never-married</td>
@@ -322,8 +346,8 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <ul>
 <li class="fragment">Each observation belongs to <strong>one category for each variable</strong>.</li>
 <li class="fragment">A conventional scatterplot is not directly appropriate because the variables are categorical.</li>
-<li class="fragment">Pairwise plots can show some associations, but they become difficult to interpret as the number of variables increases.</li>
-<li class="fragment"><strong>Multiple Correspondence Analysis (MCA)</strong> is the key that extends CA to <strong>more than two categorical variables</strong>.</li>
+<li class="fragment">Pairwise grouped bar charts can show some associations, but they become difficult to interpret as the number of variables increases.</li>
+<li class="fragment"><span class="blue"><strong>Multiple Correspondence Analysis (MCA)</strong></span> is the key that extends CA to <span class="light-blue"><strong>more than two categorical variables</strong></span>.</li>
 </ul>
 </div>
 </section>
@@ -336,7 +360,7 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <li class="fragment"><span class="blue"><strong>MCA</strong></span> provides a low-dimensional representation of a multivariate categorical dataset.</li>
 <li class="fragment">It helps us:
 <ul>
-<li class="fragment"><span class="blue"><strong>visualize associations</strong></span> among categories;</li>
+<li class="fragment"><span class="blue"><strong>visualize associations</strong></span> among categories of many variables;</li>
 <li class="fragment"><span class="blue"><strong>identify similar observations</strong></span>;</li>
 <li class="fragment"><span class="blue"><strong>identify groups of associated categories</strong></span>;</li>
 <li class="fragment"><span class="blue"><strong>reduce dimensionality</strong></span> for exploratory analysis.</li>
@@ -349,6 +373,21 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 </ul></li>
 </ul>
 </div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="a-useful-interpretation">A useful interpretation</h3>
+<div style="font-size: 77%">
+<ul>
+<li class="fragment"><span class="blue"><strong>MCA</strong></span> uses the <span class="math inline">\(\chi^2\)</span> geometry of the indicator table to represent <strong>individuals/observations</strong> and <strong>categories</strong>.</li>
+<li class="fragment"><span class="blue"><strong>MCA</strong></span> therefore gives a common low-dimensional space in which we can explore their relationships.</li>
+<li class="fragment">Think of each observation as a <strong>profile of categories</strong> seen in CA.</li>
+<li class="fragment">Two observations are <em>close</em> when they have similar categorical profiles.</li>
+<li class="fragment">Two categories are <em>similar</em> when they tend to occur for similar observations.</li>
+<li class="fragment">A category far from the origin has a profile that differs strongly from the average category profile.</li>
+<li class="fragment">Categories located in similar directions may indicate an association.</li>
+</ul>
 </div>
 </section></section>
 <section>
@@ -381,7 +420,7 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <li class="fragment">Consider a dataset:</li>
 </ul>
 <div class="fragment" style="font-size: 70%">
-<div id="18e3e2c7" class="cell" data-execution_count="3">
+<div id="404bb606" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <style scoped="">
@@ -443,7 +482,7 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <li class="fragment"><span class="blue">Complete Disjunctive Table</span>:</li>
 </ul>
 <div class="fragment" style="font-size: 45%">
-<div id="bcd41fa7" class="cell" data-execution_count="4">
+<div id="82283a3f" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a>X <span class="op">=</span> pd.get_dummies(example, dtype<span class="op">=</span><span class="bu">int</span>)</span>
@@ -527,27 +566,7 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 </section>
 <section class="slide level2">
 
-<h3 id="a-useful-interpretation">A useful interpretation</h3>
-<div style="font-size: 80%">
-<ul>
-<li class="fragment"><span class="blue"><strong>MCA</strong></span> uses the <span class="math inline">\(\chi^2\)</span> geometry of the indicator table to represent <strong>individuals/observations</strong> and <strong>categories</strong>.</li>
-<li class="fragment"><span class="blue"><strong>MCA</strong></span> therefore gives a common low-dimensional space in which we can explore their relationships.</li>
-<li class="fragment">Think of each observation as a <strong>profile of categories</strong> seen in CA.</li>
-<li class="fragment">Two obs. are close when they have similar categorical profiles.</li>
-<li class="fragment">Two cats. are close when they tend to occur for similar obs.</li>
-<li class="fragment">A category far from the origin has a profile that differs strongly from the average category profile.</li>
-<li class="fragment">Categories located in similar directions may indicate an association.</li>
-</ul>
-</div>
-</section></section>
-<section>
-<section id="mca-via-the-complete-disjunctive-table" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="3">
-<h1><span class="header-section-number">3</span> MCA via the Complete Disjunctive Table</h1>
-
-</section>
-<section id="mca-on-indicator-table" class="slide level2" data-number="3.1">
-<h2><span class="header-section-number">3.1</span> MCA on Indicator Table</h2>
-<h3 id="notation">Notation</h3>
+<h3 id="row-column-masses">Row &amp; Column Masses</h3>
 <div style="font-size: 80%">
 <div class="columns">
 <div class="column" style="width:60%;">
@@ -559,15 +578,15 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <li>Each row has exactly <span class="math inline">\(\color{red}{Q}\)</span> ones.</li>
 <li>The grand total is: <span style="font-size: 90%"><span class="math inline">\(N=\sum_{i=1}^{\color{blue}{n}}\sum_{k=1}^{\color{red}{K}}x_{ik}={\color{blue}{n}}{\color{red}{Q}}.\)</span></span></li>
 <li>The proportion matrix: <span style="font-size: 90%"><span class="math inline">\(P=\frac{X}{N}.\)</span></span></li>
-<li><span class="light-blue"><strong>Row masses</strong></span>: <span style="font-size: 90%"><span class="math inline">\({\color{blue}{r_i}}=\sum_{k=1}^{\color{red}{K}}p_{ik}=\frac{1}{\color{blue}{n}}\)</span></span></li>
+<li><span class="light-blue"><strong>Row masses</strong></span>: <span style="font-size: 90%"><span class="math inline">\({\color{blue}{r_i}}=\sum_{k=1}^{\color{red}{K}}p_{ik}=\frac{1}{\color{blue}{n}}\)</span>.</span></li>
+<li><span class="light-red"><strong>Column masses</strong></span>: <span style="font-size: 90%"><span class="math inline">\({\color{red}{c_k}}=\sum_{i=1}^{\color{blue}{n}}p_{ik}=\frac{\color{red}{n_k}}{\color{blue}{n}\color{red}{Q}}.\)</span></span></li>
 </ul>
 </div><div class="column" style="width:40%;">
 <ul>
-<li><span class="light-red"><strong>Col masses</strong></span>: <span style="font-size: 90%"><span class="math inline">\({\color{red}{c_k}}=\sum_{i=1}^{\color{blue}{n}}p_{ik}=\frac{n_k}{nQ}\)</span></span></li>
 <li>Indicator/complete disjunctive table:</li>
 </ul>
-<div style="font-size: 37%">
-<div id="28beb6bc" class="cell" data-execution_count="5">
+<div style="font-size: 38%">
+<div id="c7a8536f" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 <style scoped="">
@@ -643,165 +662,88 @@ Lecturer: <span class="blue">Dr.&nbsp;HAS Sothea</span><br> <span class="white">
 <ul>
 <li>Grand total: <span class="math inline">\(N=\)</span> 12.0.</li>
 <li><span class="light-blue" style="font-size: 80%"><span class="light-blue"><strong>Row</strong></span>: <span class="math inline">\({\color{blue}{\text{r}}}=\)</span> [0.25, 0.25, 0.25, 0.25]</span>.</li>
-<li><span class="light-red" style="font-size: 60%"><span class="light-red"><strong>Col</strong></span>: <span class="math inline">\({\color{red}{\text{c}}}=\)</span> [0.17, 0.17, 0.08, 0.25, 0.25, 0.08]</span>.</li>
+<li><span class="light-red" style="font-size: 80%"><span class="light-red"><strong>Column</strong></span>: <span class="math inline">\({\color{red}{\text{c}}}=\)</span> [0.17, 0.17, 0.08, 0.25, 0.25, 0.08]</span>.</li>
 </ul>
+<div class="vspace" style="--space: -25px">
+<div style="font-size: 70%">
+<ul>
+<li>Rows have equal masses of <span class="math inline">\(1/{\color{blue}{n}}\)</span>.</li>
+<li>Column masses are <em>proportional to the number of observations in each category</em>.</li>
+</ul>
+</div>
+</div>
 </div></div>
 </div>
 </section>
-<section class="slide level2">
-
-<h3 id="row-and-column-masses">Row and column masses</h3>
-<div style="font-size: 82%">
+<section id="chi-squared-distance" class="slide level2" data-number="2.2">
+<h2><span class="header-section-number">2.2</span> Chi-squared distance</h2>
+<div style="font-size: 80%">
 <ul>
-<li>The row mass of observation <span class="math inline">\(i\)</span> is:</li>
+<li>As every row has the same mass, the distance between two observations can be written as:</li>
 </ul>
-<p><span style="font-size: 85%"><span class="math display">\[
-r_i=\sum_{k=1}^{\color{red}{K}}p_{ik}.
-\]</span></span></p>
-<ul>
-<li>Since every observation has <span class="math inline">\(Q\)</span> active categories:</li>
-</ul>
-<p><span style="font-size: 85%"><span class="math display">\[
-r_i=\frac{Q}{nQ}=\frac{1}{\color{blue}{n}}.
-\]</span></span></p>
-<ul>
-<li><p>Therefore, in MCA, <strong>all observations have equal row mass</strong>.</p></li>
-<li><p>The column mass of category <span class="math inline">\(k\)</span> is:</p></li>
-</ul>
-<p><span style="font-size: 85%"><span class="math display">\[
-c_k=\sum_{i=1}^{\color{blue}{n}}p_{ik}
-=\frac{n_k}{nQ},
-\]</span></span></p>
-<p>where <span class="math inline">\(n_k\)</span> is the number of observations belonging to category <span class="math inline">\(k\)</span>.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="category-profiles">Category profiles</h3>
-<div style="font-size: 82%">
-<ul>
-<li>The profile of category <span class="math inline">\(k\)</span> describes the distribution of observations among that category.</li>
-<li>The corresponding column profile is:</li>
-</ul>
-<p><span style="font-size: 85%"><span class="math display">\[
+<p><span class="vspace" style="--space: -35px"><span style="font-size: 90%"><span class="math display">\[\begin{align*}
+d^2(\color{blue}{i},\color{blue}{i'})&amp;=\sum_{\color{red}{k=1}}^{\color{red}{K}}
+\frac{1}{\color{red}{c_k}}
 \left(
-\frac{p_{1k}}{c_k},
-\frac{p_{2k}}{c_k},
-\dots,
-\frac{p_{nk}}{c_k}
-\right).
-\]</span></span></p>
+\frac{p_{\color{blue}{i}\color{red}{k}}}{r_\color{blue}{i}}
+-\frac{p_{\color{blue}{i'}\color{red}{k}}}{r_{\color{blue}{i'}}}
+\right)^2\\
+&amp;=\frac{\color{blue}{n}}{\color{red}{Q}}
+\sum_{\color{red}{k=1}}^{\color{red}{K}}
+\frac{1}{\color{red}{n_k}}
+(x_{\color{blue}{i}\color{red}{k}}-x_{\color{blue}{i'}\color{red}{k}})^2\ \text{with }r_{\color{blue}{i}}=r_{\color{blue}{i'}}=1/{\color{blue}{n}}, p_{\color{blue}{i}\color{red}{k}}=\frac{x_{\color{blue}{i}\color{red}{k}}}{\color{blue}{n}\color{red}{Q}} \text{ and }\color{red}{c_k}=\frac{\color{red}{n_k}}{\color{blue}{n}\color{n}{Q}}.
+\end{align*}\]</span></span></span></p>
 <ul>
-<li>Rare categories have smaller column masses.</li>
-<li>The <span class="math inline">\(\chi^2\)</span> metric gives more weight to deviations involving rare categories.</li>
-</ul>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="chi2-distance-between-observations"><span class="math inline">\(\chi^2\)</span> distance between observations</h3>
-<div style="font-size: 82%">
-<ul>
-<li>Because every row has the same mass, the distance between two observations can be written as:</li>
-</ul>
-<p><span style="font-size: 90%"><span class="math display">\[
-d^2(i,i')
-=
-\sum_{k=1}^{\color{red}{K}}
-\frac{1}{c_k}
-\left(
-\frac{p_{ik}}{r_i}
--
-\frac{p_{i'k}}{r_{i'}}
-\right)^2.
-\]</span></span></p>
-<ul>
-<li>Since <span class="math inline">\(r_i=r_{i'}=1/n\)</span>:</li>
-</ul>
-<p><span style="font-size: 90%"><span class="math display">\[
-d^2(i,i')
-=
-\frac{1}{Q}
-\sum_{k=1}^{\color{red}{K}}
-\frac{1}{c_k}
-(x_{ik}-x_{i'k})^2.
-\]</span></span></p>
-<ul>
-<li>Thus, two individuals are close when they have similar categorical profiles.</li>
-</ul>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="chi2-distance-and-category-frequency"><span class="math inline">\(\chi^2\)</span> distance and category frequency</h3>
-<div style="font-size: 82%">
-<ul>
-<li class="fragment">The term <span class="math inline">\(1/c_k\)</span> gives more weight to categories with smaller mass.</li>
-<li class="fragment">Therefore:
-<ul>
-<li class="fragment">common categories contribute less to the distance;</li>
-<li class="fragment">rare categories contribute more.</li>
-</ul></li>
-<li class="fragment">This is analogous to the weighting used in CA.</li>
-<li class="fragment">The geometry is therefore not ordinary Euclidean distance on the binary table.</li>
+<li>Thus, two individuals are <strong>close</strong> when they have similar categorical profiles especially in rare categories (<span class="math inline">\(1/{\color{red}{n_k}}\)</span> is large when <span class="math inline">\(\color{red}{n_k}\)</span> is small).</li>
+<li>This is analogous to the weighting used in CA.</li>
 </ul>
 </div>
 </section></section>
 <section>
-<section id="mca-through-svd" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="4">
-<h1><span class="header-section-number">4</span> MCA through SVD</h1>
+<section id="mca-through-svd" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="3">
+<h1><span class="header-section-number">3</span> MCA through SVD</h1>
 
 </section>
-<section id="mca-through-svd-1" class="slide level2" data-number="4.1">
-<h2><span class="header-section-number">4.1</span> MCA through SVD</h2>
+<section id="mca-through-svd-1" class="slide level2" data-number="3.1">
+<h2><span class="header-section-number">3.1</span> MCA through SVD</h2>
 <h3 id="centered-and-weighted-matrix">Centered and weighted matrix</h3>
 <div style="font-size: 78%">
 <ul>
-<li>Let <span class="math inline">\(\mathbf r\)</span> and <span class="math inline">\(\mathbf c\)</span> denote the row and column masses.</li>
-<li>Define the residual matrix:</li>
+<li class="fragment">Let <span class="math inline">\(\color{blue}{\mathbf r}\)</span> and <span class="math inline">\(\color{red}{\mathbf c}\)</span> denote the row and column masses.</li>
+<li class="fragment">Define the residual matrix: <span class="math inline">\(S=P-\color{blue}{\mathbf r}\color{red}{\mathbf c}^T.\)</span></li>
+<li class="fragment"><strong>MCA</strong> applies GSVD on <span class="math inline">\((S, \color{blue}{D_r}, \color{red}{D_c})\)</span> with <span class="math inline">\(D_{\star}=\text{diag}(\star)\)</span>.</li>
+<li class="fragment">This can be achieved by performing SVD on <span class="math inline">\(T=\color{blue}{D_r}^{-1/2}S \color{red}{D_c}^{-1/2}\)</span>:</li>
 </ul>
-<p><span style="font-size: 90%"><span class="math display">\[
-S=P-\mathbf r\mathbf c^T.
-\]</span></span></p>
+<p><span class="vspace fragment" style="--space: -35px"><span style="font-size: 90%"><span class="math display">\[
+T=\color{blue}{U}\Sigma \color{red}{V}^T.
+\]</span></span></span></p>
 <ul>
-<li>MCA applies a weighted decomposition to the residual association structure.</li>
-<li>Define:</li>
-</ul>
-<p><span style="font-size: 90%"><span class="math display">\[
-T=D_r^{-1/2}S D_c^{-1/2}.
-\]</span></span></p>
-<ul>
-<li>The ordinary SVD is:</li>
-</ul>
-<p><span style="font-size: 90%"><span class="math display">\[
-T=U\Sigma V^T.
-\]</span></span></p>
-<ul>
-<li>This is the same decomposition principle used in CA.</li>
+<li class="fragment">This is the same decomposition principle used in CA.</li>
+<li class="fragment">It is the way to find <em>rotational components</em> that maximize the inertia of the data in the weighted space defined by the <span class="math inline">\(\chi^2\)</span> distance.</li>
 </ul>
 </div>
 </section>
 <section class="slide level2">
 
 <h3 id="principal-coordinates">Principal coordinates</h3>
-<div style="font-size: 78%">
+<div style="font-size: 90%">
 <ul>
 <li>The principal coordinates of the observations are:</li>
 </ul>
-<p><span style="font-size: 90%"><span class="math display">\[
-F=D_r^{-1/2}U\Sigma.
-\]</span></span></p>
+<p><span class="vspace" style="--space: -35px"><span style="font-size: 90%"><span class="math display">\[
+\color{blue}{F}=\color{blue}{D_r}^{-1/2}\color{blue}{U}\Sigma.
+\]</span></span></span></p>
 <ul>
 <li>The principal coordinates of the categories are:</li>
 </ul>
-<p><span style="font-size: 90%"><span class="math display">\[
-G=D_c^{-1/2}V\Sigma.
-\]</span></span></p>
+<p><span class="vspace" style="--space: -35px"><span style="font-size: 90%"><span class="math display">\[
+G=\color{red}{D_c}^{-1/2}\color{red}{V}\Sigma.
+\]</span></span></span></p>
 <ul>
-<li>MCA therefore provides two sets of coordinates:
+<li><strong>MCA</strong> therefore provides two sets of coordinates:
 <ul>
-<li><span class="light-blue"><strong>individual coordinates</strong></span>;</li>
-<li><span class="light-red"><strong>category coordinates</strong></span>.</li>
+<li><span class="light-blue"><strong>Individual coordinates</strong></span>;</li>
+<li><span class="light-red"><strong>Category coordinates</strong></span>.</li>
 </ul></li>
 </ul>
 </div>
@@ -811,21 +753,97 @@ G=D_c^{-1/2}V\Sigma.
 <h3 id="eigenvalues-and-explained-inertia">Eigenvalues and explained inertia</h3>
 <div style="font-size: 80%">
 <ul>
-<li class="fragment">As in CA, the eigenvalues are:</li>
+<li>As in CA, the eigenvalues are:</li>
 </ul>
 <p><span style="font-size: 90%"><span class="math display">\[
 \lambda_s=\sigma_s^2.
 \]</span></span></p>
 <ul>
-<li class="fragment">The eigenvalue <span class="math inline">\(\lambda_s\)</span> measures the inertia captured by dimension <span class="math inline">\(s\)</span>.</li>
-<li class="fragment">The inertia ratio is:</li>
+<li>The eigenvalue <span class="math inline">\(\lambda_s\)</span> measures the inertia captured by dimension <span class="math inline">\(s\)</span>.</li>
+<li>The inertia ratio captured by dimension <span class="math inline">\(s\)</span> is:</li>
 </ul>
 <p><span style="font-size: 90%"><span class="math display">\[
 \frac{\lambda_s}{\sum_j\lambda_j}.
 \]</span></span></p>
 <ul>
-<li class="fragment">The first dimensions capture the strongest departures from independence.</li>
+<li>The first dimensions capture the strongest departures from independence.</li>
 </ul>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="an-example-of-screeplot">An example of Screeplot</h3>
+<div style="font-size: 80%">
+<ul>
+<li>Let’s consider screeplot by 3 columns of <a href="https://archive.ics.uci.edu/dataset/2/adult" target="_blank">UCI Adult dataset</a>: <code>['relationship', 'sex', 'race']</code>.</li>
+</ul>
+<div id="cell-mca" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a><span class="im">import</span> prince</span>
+<span id="cb2-2"><a href=""></a>cols <span class="op">=</span> [<span class="st">'relationship'</span>, <span class="st">'sex'</span>, <span class="st">'race'</span>]</span>
+<span id="cb2-3"><a href=""></a>df <span class="op">=</span> data_adult[cols]</span>
+<span id="cb2-4"><a href=""></a>df <span class="op">=</span> df[<span class="op">~</span>df.eq(<span class="st">'?'</span>).<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>)]</span>
+<span id="cb2-5"><a href=""></a>Z <span class="op">=</span> pd.get_dummies(df, prefix_sep<span class="op">=</span><span class="st">": "</span>, dtype<span class="op">=</span><span class="bu">float</span>)   <span class="co"># used for labels and counts</span></span>
+<span id="cb2-6"><a href=""></a>Q, J <span class="op">=</span> <span class="bu">len</span>(cols), Z.shape[<span class="dv">1</span>]</span>
+<span id="cb2-7"><a href=""></a>k <span class="op">=</span> J <span class="op">-</span> Q                       <span class="co"># number of non-trivial dimensions</span></span>
+<span id="cb2-8"><a href=""></a></span>
+<span id="cb2-9"><a href=""></a>mca <span class="op">=</span> prince.MCA(n_components<span class="op">=</span>k, random_state<span class="op">=</span><span class="dv">42</span>).fit(df)</span>
+<span id="cb2-10"><a href=""></a>eig <span class="op">=</span> np.array(mca.eigenvalues_)</span>
+<span id="cb2-11"><a href=""></a>pct <span class="op">=</span> np.array(mca.percentage_of_variance_)</span>
+<span id="cb2-12"><a href=""></a></span>
+<span id="cb2-13"><a href=""></a><span class="co"># Greenacre's adjusted inertia (zero for dimensions with eigenvalue &lt;= 1/Q)</span></span>
+<span id="cb2-14"><a href=""></a>gr <span class="op">=</span> prince.MCA(n_components<span class="op">=</span><span class="bu">int</span>((eig <span class="op">&gt;</span> <span class="dv">1</span><span class="op">/</span>Q).<span class="bu">sum</span>()), correction<span class="op">=</span><span class="st">"greenacre"</span>, random_state<span class="op">=</span><span class="dv">42</span>).fit(df)</span>
+<span id="cb2-15"><a href=""></a>adj_pct <span class="op">=</span> np.zeros(k)</span>
+<span id="cb2-16"><a href=""></a>adj_pct[:gr.n_components] <span class="op">=</span> np.<span class="bu">abs</span>(gr.percentage_of_variance_)</span>
+<span id="cb2-17"><a href=""></a></span>
+<span id="cb2-18"><a href=""></a><span class="co"># Principal coordinates for both sets (symmetric map)</span></span>
+<span id="cb2-19"><a href=""></a>rows <span class="op">=</span> np.array(mca.row_coordinates(df).iloc[:, :<span class="dv">2</span>])     <span class="co"># np.array makes a writable copy</span></span>
+<span id="cb2-20"><a href=""></a>cats <span class="op">=</span> np.array(mca.column_coordinates(df)</span>
+<span id="cb2-21"><a href=""></a>                  .loc[Z.columns.<span class="bu">str</span>.replace(<span class="st">": "</span>, <span class="st">"__"</span>), [<span class="dv">0</span>, <span class="dv">1</span>]])</span>
+<span id="cb2-22"><a href=""></a></span>
+<span id="cb2-23"><a href=""></a>dims <span class="op">=</span> np.arange(<span class="dv">1</span>, k <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb2-24"><a href=""></a>fig <span class="op">=</span> go.Figure()</span>
+<span id="cb2-25"><a href=""></a>fig.add_bar(x<span class="op">=</span>dims, y<span class="op">=</span>pct, name<span class="op">=</span><span class="st">"Raw inertia (%)"</span>)</span>
+<span id="cb2-26"><a href=""></a>fig.add_scatter(x<span class="op">=</span>dims, y<span class="op">=</span>adj_pct, mode<span class="op">=</span><span class="st">"lines+markers"</span>, name<span class="op">=</span><span class="st">"Adjusted inertia (%)"</span>)</span>
+<span id="cb2-27"><a href=""></a>fig.add_hline(y<span class="op">=</span><span class="dv">100</span><span class="op">/</span>k, line_dash<span class="op">=</span><span class="st">"dash"</span>, annotation_text<span class="op">=</span><span class="st">"Average raw inertia"</span>)</span>
+<span id="cb2-28"><a href=""></a>fig.update_layout(</span>
+<span id="cb2-29"><a href=""></a>    height<span class="op">=</span><span class="dv">370</span>,</span>
+<span id="cb2-30"><a href=""></a>    template<span class="op">=</span><span class="st">"plotly_white"</span>, </span>
+<span id="cb2-31"><a href=""></a>    xaxis_title<span class="op">=</span><span class="st">"Dimension"</span>,</span>
+<span id="cb2-32"><a href=""></a>    yaxis_title<span class="op">=</span><span class="st">"Explained inertia (%)"</span>,</span>
+<span id="cb2-33"><a href=""></a>    legend<span class="op">=</span><span class="bu">dict</span>(orientation<span class="op">=</span><span class="st">"h"</span>, y<span class="op">=</span><span class="fl">1.1</span>))</span>
+<span id="cb2-34"><a href=""></a>fig.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="mca" class="cell-output cell-output-display">
+<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="35cab468-2a3b-493d-b5f4-a68207e8b352" class="plotly-graph-div" style="height:370px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("35cab468-2a3b-493d-b5f4-a68207e8b352")) {                    Plotly.newPlot(                        "35cab468-2a3b-493d-b5f4-a68207e8b352",                        [{"name":"Raw inertia (%)","x":{"dtype":"i1","bdata":"AQIDBAUGBwgJCg=="},"y":{"dtype":"f8","bdata":"Qp7xPqv\u002fMEDC7r1qZMAlQDAVA1lBSSVAvk+\u002fvK5KJEBj\u002fTYakRkkQPN6goT+5iNAntSvPlG1I0A8jXUFPLMiQFUjg7XmQSFABdbppEUFDEA="},"type":"bar"},{"mode":"lines+markers","name":"Adjusted inertia (%)","x":{"dtype":"i1","bdata":"AQIDBAUGBwgJCg=="},"y":{"dtype":"f8","bdata":"ivH7iBSqOkBO2mDwkLjaP5zzUxjb0Mw\u002fbu9wenS4hz\u002ftjxCVXD1WPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":10.0,"y1":10.0,"yref":"y"}],"annotations":[{"showarrow":false,"text":"Average raw inertia","x":1,"xanchor":"right","xref":"x domain","y":10.0,"yanchor":"bottom","yref":"y"}],"legend":{"orientation":"h","y":1.1},"height":370,"xaxis":{"title":{"text":"Dimension"}},"yaxis":{"title":{"text":"Explained inertia (%)"}}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('35cab468-2a3b-493d-b5f4-a68207e8b352');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
 </div>
 </section>
 <section class="slide level2">
@@ -833,28 +851,29 @@ G=D_c^{-1/2}V\Sigma.
 <h3 id="important-mca-correction">Important MCA correction</h3>
 <div style="font-size: 80%">
 <ul>
-<li class="fragment">The raw MCA eigenvalues are affected by the fact that the data are represented by several indicator variables.</li>
+<li class="fragment">The raw <strong>MCA</strong> eigenvalues are often affected by the fact that the data are represented by several indicator variables.</li>
 <li class="fragment">Therefore, the raw percentage of inertia can sometimes be difficult to interpret directly.</li>
 <li class="fragment">A commonly used correction is <strong>Benzécri’s correction</strong>, especially when the first dimensions are of primary interest.</li>
-<li class="fragment">For an introductory MCA analysis, it is useful to report both:
+<li class="fragment"><span class="blue"><strong>Benzécri’s correction</strong></span>:
 <ul>
-<li class="fragment">the raw eigenvalues;</li>
-<li class="fragment">the corrected inertia when appropriate.</li>
+<li class="fragment"><strong>Filter out noise</strong>: eigenvalue <span class="math inline">\(\lambda_k\leq 1/\color{red}{K}\)</span>.</li>
+<li class="fragment"><strong>Rescale remaining eigenvalues</strong>: <span class="math inline">\(\lambda_k\rightarrow \lambda_k^*=\left[\frac{\color{red}{K}}{\color{red}{K}-1}(\lambda_k-\frac{1}{\color{red}{K}})\right]^2\)</span>.</li>
+<li class="fragment"><strong>Recalculate the corrected percentage of inertia</strong>: <span class="math inline">\(\tau_k^*=\frac{\lambda_k^*}{\sum_j\lambda_j^*}.\)</span></li>
 </ul></li>
 </ul>
 </div>
 </section></section>
 <section>
-<section id="interpreting-the-mca-map" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="5">
-<h1><span class="header-section-number">5</span> Interpreting the MCA Map</h1>
+<section id="interpreting-the-mca-map" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="4">
+<h1><span class="header-section-number">4</span> Interpreting the MCA Map</h1>
 
 </section>
-<section id="interpreting-the-mca-map-1" class="slide level2" data-number="5.1">
-<h2><span class="header-section-number">5.1</span> Interpreting the MCA Map</h2>
+<section id="interpreting-the-mca-map-1" class="slide level2" data-number="4.1">
+<h2><span class="header-section-number">4.1</span> Interpreting the MCA Map</h2>
 <h3 id="category-map">Category map</h3>
 <div style="font-size: 82%">
 <ul>
-<li>The MCA map displays categories using their principal coordinates.</li>
+<li>The <strong>MCA</strong> map displays categories using their principal coordinates.</li>
 <li>Categories:
 <ul>
 <li>close to the origin → profiles close to the average;</li>
@@ -871,7 +890,7 @@ G=D_c^{-1/2}V\Sigma.
 <h3 id="individuals-and-categories">Individuals and categories</h3>
 <div style="font-size: 82%">
 <ul>
-<li class="fragment">MCA can display <strong>individuals and categories in the same space</strong>.</li>
+<li class="fragment"><strong>MCA</strong> can display <strong>individuals and categories in the same space</strong>.</li>
 <li class="fragment">An individual close to a category means that the individual has that category as one of its active responses.</li>
 <li class="fragment">However, distances between:
 <ul>
@@ -886,12 +905,12 @@ G=D_c^{-1/2}V\Sigma.
 
 <h3 id="symmetric-mca-map">Symmetric MCA map</h3>
 <div style="font-size: 60%">
-<div id="a6f9c623" class="cell" data-execution_count="6">
+<div id="05664689" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="ea0575ee-9082-4112-b647-bbcf8a0f43fc" class="plotly-graph-div" style="height:330px; width:650px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ea0575ee-9082-4112-b647-bbcf8a0f43fc")) {                    Plotly.newPlot(                        "ea0575ee-9082-4112-b647-bbcf8a0f43fc",                        [{"hovertemplate":"Dim 1=%{x}\u003cbr\u003eDim 2=%{y}\u003cbr\u003eCategory=%{text}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers+text","name":"","orientation":"v","showlegend":false,"text":["Category A","Category B","Category C","Category D","Category E"],"x":{"dtype":"f8","bdata":"ZmZmZmZm5r8zMzMzMzPTv5qZmZmZmck\u002fZmZmZmZm5j\u002fNzMzMzMzsPw=="},"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAAAAA4D8AAAAAAADgv5qZmZmZmbk\u002fMzMzMzMz4z+amZmZmZnZvw=="},"yaxis":"y","type":"scatter","textposition":"top center"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#D1DADE","linecolor":"gray","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2,"gridwidth":1,"linewidth":1,"mirror":true,"showgrid":true,"showline":true},"yaxis":{"automargin":true,"gridcolor":"#D1DADE","linecolor":"gray","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2,"gridwidth":1,"linewidth":1,"mirror":true,"showgrid":true,"showline":true}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Dim 1"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Dim 2"}},"legend":{"tracegroupgap":0},"shapes":[{"line":{"color":"gray","dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"},{"line":{"color":"gray","dash":"dash"},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"width":650,"height":330,"showlegend":false},                        {"responsive": true}                    ).then(function(){
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="178f7892-bdf0-4153-a6fe-2475d489d843" class="plotly-graph-div" style="height:550px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("178f7892-bdf0-4153-a6fe-2475d489d843")) {                    Plotly.newPlot(                        "178f7892-bdf0-4153-a6fe-2475d489d843",                        [{"customdata":{"dtype":"i2","bdata":"oy7ZDvwMVQlKBzoHHQWiAp8CgQKoAZoBkgGEASYBJAEFAZkAeQBfAF4AXQBcAFUAUABPAE8ARQBAACsAKQApACkAKAAmACAAHwAbABoAFgATABIAEQAQAA8ADwANAAsACAAFAAIAAQA="},"hovertemplate":"%{customdata} individuals\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"grey","opacity":0.25,"size":{"dtype":"f8","bdata":"NF2fAG\u002fGKkBCMz8MbXwoQCVRL+jENyhAVuNUnKiOJ0CtgjyiJxAnQNu4eem+CydA\u002fLgkNKJaJkCyYdsYxgYlQNoDaWN9BCVAKh5tMhLtJEAIetepdhkkQFkAUcBFCCRAl0zZ9y7+I0A67VHkCOwjQJba0Sr+XSNAMV9weX9aI0BKwJ7RCCEjQKHgKY+VDyJAppu\u002f23GXIUBy3n7AlRshQMzf07sqFiFAOOt54bAQIUA6tFPfJwshQIVRfC+j4iBAIkC8\u002fpjDIEC62NdEKL0gQLrY10QovSBAXg3Kztx3IEC61Z0fWVEgQAh2Cgt4Cx9AJ1bHorLaHkAnVseistoeQCdWx6Ky2h5ABjmZnWnBHkDUoOFi44weQDZkXN\u002fp3B1ArZVIJGe8HUBIwgHc7y4dQGYNeHVKCB1A5OKeOzpdHECWWQIDG8cbQMPINZ29jxtAvT\u002f94DVVG0D4HH1\u002fIRcbQBCkphwL1RpAEKSmHAvVGkAoxpgVgkIaQKabv9txlxlAutWdH1lRGEBNY\u002ft9EHAWQD5H31\u002fIxRJAAAAAAAAAEEA="}},"mode":"markers","name":"Individuals","x":{"dtype":"f8","bdata":"T62+uipQ6L8urvGZ7J\u002fFv\u002fWdX5SgP+U\u002fTvIjfsUayL\u002fXGHRC6KDkP4sWoG016\u002fE\u002fwy0fSUnP9D8v3Lkw0gv6Pw9EFmniHdC\u002fWi+GcqJd0j95P26\u002ffLLVP5iiXBq\u002f8OW\u002fl43O+SmOwb+flEkNbcDyP2kdVU0QddQ\u002fG2ZoPBFE5j8P0lPkEHHyP2fzOAzm7\u002fw\u002fowbTMHxEuL\u002f1ona\u002fCnDpP5gvL8A+Or2\u002flrTiGwqf5z+bWrbWFwnfv8TPfw9eu9c\u002fnnx6bMuA37+x+E1hpULzP44j1uJTAOc\u002fE7ngDP7+9T\u002fcoWEx6hrzP7WjOEcdHbs\u002fu3zrw3qj6D+oGyjwTj65P3bFjPD2ILC\u002fgVziyANR9j\u002fhKeRKPQvuP\u002fYM4Zhlz+0\u002fwHrct1ontj+aXIyBdRzXPwzO4O8XM\u002fY\u002f14f1Rq0w7T+4c2GkFzX5P5ijx+9t+uE\u002fwqT4+IRs7T84a\u002fC+Khf5P7Lyy2CMSLQ\u002fai43GOqwwD8b1elA1tPuP5aS5SSUvuE\u002fcXK\u002fQ1GgwT8G8uzyrQ\u002fvPwmkxK7t7d0\u002fi+HqAIi7sj8="},"y":{"dtype":"f8","bdata":"Jm2q7pHNhb85Y5gTtMnXvxWMSuoEtOG\u002ffgBSmzi5wb8Dzefc7XrUv3pVZ7XAHt4\u002f2LrUCP0M+L8Xu31WmSn5P+kKthFPdvE\u002fHxFTIone5D\u002fUmXtI+F7nP54nnrMFhOI\u002fqn6l8+FZ8z9yM9yAz4\u002fhP2g\u002fUkSG1e4\u002fecvVj01y8D\u002fv5NNjWwbpP35Uw35PrNm\u002ffa62Yn\u002fZyz9T6LzGLhH8Pzi6SnfX2dw\u002f0lPkEHFzoj\u002fswg\u002fOp47iPzdvnBTmfQJADCHn\u002fX+c8D+elbTiGwoBQHTtC+iFO9E\u002fdJgvL8A+7b\u002f8w5YeTfXwPxDs+C8QBMw\u002fF7oSgerf+T8wurw5XKvlP0ht4uR+x\u002fw\u002frws\u002fOJ\u002f68D+vCP63kh2jP26\u002ffLJiuN8\u002fAtnr3R\u002fv3D8td2aC4dzzP0VLHk\u002fLT\u002fg\u002fSwUVVb9S5z8m\u002fb0UHjTtv+C+Dpwz4vM\u002fPQytTs5Q0T\u002f0+\u002f7NixPdv61rtBzoIe0\u002fSPq0iv4QAkCwIM1YNJ0AQHb+7bJfN\u002fs\u002f+rSK\u002ftDM\u002fD\u002fJAbuaPOX5P6cHBaVoJfW\u002fW0BoPXyZyL8="},"type":"scattergl"},{"customdata":[["Husband",13193],["Not-in-family",8305],["Other-relative",981],["Own-child",5068],["Unmarried",3446],["Wife",1568]],"hovertemplate":"relationship: %{customdata[0]}\u003cbr\u003en=%{customdata[1]}\u003cbr\u003e(%{x:.2f}, %{y:.2f})\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"size":10},"mode":"markers+text","name":"relationship","text":["Husband","Not-in-family","Other-relative","","Unmarried","Wife"],"textposition":"top center","x":{"dtype":"f8","bdata":"Z+wigjHz7r9GuQbHI37XP647sRNoFtw\u002fj3f8Zkyx1D\u002faKCgXjFj2P5CGDkLP3\u002fw\u002f"},"y":{"dtype":"f8","bdata":"LhdKEUeKvz9rYkbnHu3gv92tX0zPnQJAzJgU1byQu78d34behSD1P8XSojZt9QHA"},"type":"scatter"},{"customdata":[["Female",10771],["Male",21790]],"hovertemplate":"sex: %{customdata[0]}\u003cbr\u003en=%{customdata[1]}\u003cbr\u003e(%{x:.2f}, %{y:.2f})\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"size":10},"mode":"markers+text","name":"sex","text":["Female","Male"],"textposition":"top center","x":{"dtype":"f8","bdata":"jok24\u002fwj9D8HugM\u002fTunjvw=="},"y":{"dtype":"f8","bdata":"UWEGeqUWzL\u002fpB8WXzsS7Pw=="},"type":"scatter"},{"customdata":[["Amer-Indian-Eskimo",311],["Asian-Pac-Islander",1039],["Black",3124],["Other",271],["White",27816]],"hovertemplate":"race: %{customdata[0]}\u003cbr\u003en=%{customdata[1]}\u003cbr\u003e(%{x:.2f}, %{y:.2f})\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"size":10},"mode":"markers+text","name":"race","text":["Amer-Indian-Eskimo","Asian-Pac-Islander","Black","Other",""],"textposition":"top center","x":{"dtype":"f8","bdata":"ixcDuB6j3z8w6AamOAmlP8niEOfzVPA\u002fmokVb9KU3j\u002f4uArAbCzAvw=="},"y":{"dtype":"f8","bdata":"YpNFDT4b6j+L9hXwBQjqPzarkzDK1fs\u002f0DK96lxM+j8Oi2fo0Q7Qvw=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"lightgrey","width":1},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"},{"line":{"color":"lightgrey","width":1},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"legend":{"orientation":"h","y":1.08},"height":550,"xaxis":{"title":{"text":"Dim 1 (17.0% raw, 26.7% adjusted)"}},"yaxis":{"title":{"text":"Dim 2 (10.9% raw, 0.4% adjusted)"},"scaleanchor":"x","scaleratio":1}},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('ea0575ee-9082-4112-b647-bbcf8a0f43fc');
+var gd = document.getElementById('178f7892-bdf0-4153-a6fe-2475d489d843');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -920,27 +939,48 @@ if (outputEl) {{
 </section>
 <section class="slide level2">
 
-<h3 id="how-to-read-the-axes">How to read the axes</h3>
-<div style="font-size: 80%">
+<h3 id="interpretation">Interpretation</h3>
+<div style="font-size: 65%">
 <ul>
-<li class="fragment">Start by identifying the categories that are <strong>far from the origin</strong>.</li>
-<li class="fragment">Examine which categories lie on each side of Dimension 1.</li>
-<li class="fragment">Then examine Dimension 2.</li>
-<li class="fragment">Look for groups of categories that occur together.</li>
-<li class="fragment">Give the dimensions an interpretation based on the categories contributing strongly to them.</li>
-<li class="fragment">Avoid interpreting an axis only from categories very close to the origin.</li>
+<li><strong>Dimension 1 (horizontal): <code>sex</code> and <code>household</code> role.</strong> Male and Husband lie on the left. Female, Wife and Unmarried lie on the right. This is the main pattern in the data.</li>
+<li><strong>Dimension 2 (vertical): <code>race</code> and <code>household</code> type.</strong> Black, Other-relative, Other, Unmarried and Amer-Indian-Eskimo lie towards the top. Wife lies far at the bottom.</li>
+<li><strong>Associations:</strong> <code>Husband</code> goes with <code>Male</code>, and <code>Wife</code> with <code>Female</code>, largely by definition. Unmarried is associated with women and with Black respondents (24% of Black respondents are Unmarried, against 9% of White respondents).</li>
+<li><strong>Fit:</strong> Dimension 1 explains 77.4% of adjusted inertia, but Dimension 2 only 1.2% (raw: 17.0% and 10.9%). Treat the vertical pattern as weak and exploratory.</li>
+<li><strong>Reading caution:</strong> White is near the origin because it is most of the sample (about 86%). Distances between categories of different variables are not exact in a symmetric map, and these associations are not causal.</li>
 </ul>
 </div>
+</section>
+<section class="slide level2">
+
+<h3 id="how-to-read-the-axes">How to read the axes</h3>
+<div style="font-size: 65%">
+<ul>
+<li class="fragment"><strong>The center is the average:</strong> categories near the middle are common or typical, and do little to separate one group from another.</li>
+<li class="fragment"><strong>Distance shows distinctiveness:</strong> the farther a category is from the center, the more its profile differs from the average. Rare categories can appear far out, so check their counts.</li>
+<li class="fragment"><strong>Closeness suggests association:</strong> categories from different variables that sit near each other, away from the center, tend to occur in the same individuals.</li>
+<li class="fragment"><strong>Opposite sides show contrast:</strong> categories on opposite sides of the center rarely occur together and represent differing profiles.</li>
+<li class="fragment"><strong>Axes capture the main patterns:</strong> the horizontal axis explains the most variation, followed by the vertical. Read each one by comparing the categories at its two ends.</li>
+<li class="fragment"><strong>Interpret with care:</strong> the plot is a simplified two-dimensional summary. It shows association, not cause, and distances between different variables are approximate.</li>
+</ul>
+</div>
+<!--
+- Start by identifying the categories that are **far from the origin**.
+- Examine which categories lie on each side of Dimension 1.
+- Then examine Dimension 2.
+- Look for groups of categories that occur together.
+- Give the dimensions an interpretation based on the categories contributing strongly to them.
+- Avoid interpreting an axis only from categories very close to the origin.
+-->
 </section></section>
 <section>
-<section id="contributions-and-quality-of-representation" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="6">
-<h1><span class="header-section-number">6</span> Contributions and Quality of Representation</h1>
+<section id="contributions-and-quality-of-representation" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="5">
+<h1><span class="header-section-number">5</span> Contributions and Quality of Representation</h1>
 
 </section>
-<section id="contributions-and-quality-of-representation-1" class="slide level2" data-number="6.1">
-<h2><span class="header-section-number">6.1</span> Contributions and Quality of Representation</h2>
+<section id="contributions-and-quality-of-representation-1" class="slide level2" data-number="5.1">
+<h2><span class="header-section-number">5.1</span> Contributions and Quality of Representation</h2>
 <h3 id="contribution-of-a-category">Contribution of a category</h3>
-<div style="font-size: 80%">
+<div style="font-size: 70%">
 <ul>
 <li>A category may be far from the origin, but this does not automatically mean that it is important for a particular axis.</li>
 <li>The <strong>contribution</strong> of category <span class="math inline">\(k\)</span> to dimension <span class="math inline">\(s\)</span> measures how much that category contributes to the inertia of the dimension.</li>
@@ -949,7 +989,7 @@ if (outputEl) {{
 <p><span style="font-size: 90%"><span class="math display">\[
 \mathrm{ctr}_{ks}
 \propto
-c_k g_{ks}^{\,2}.
+c_{\color{red}{k}} g_{\color{red}{k}\color{brown}{s}}^{\,2}.
 \]</span></span></p>
 <ul>
 <li>Categories with large contributions help define the axis.</li>
@@ -966,7 +1006,7 @@ c_k g_{ks}^{\,2}.
 <p><span style="font-size: 90%"><span class="math display">\[
 \mathrm{ctr}_{is}
 \propto
-r_i f_{is}^{\,2}.
+\color{blue}{r_i} f_{\color{blue}{i}\color{brown}{s}}^{\,2}.
 \]</span></span></p>
 <ul>
 <li>Since MCA gives equal row masses:</li>
@@ -982,17 +1022,17 @@ r_i=\frac{1}{\color{blue}{n}}.
 <section class="slide level2">
 
 <h3 id="cosine-squared-quality-of-representation">Cosine squared: quality of representation</h3>
-<div style="font-size: 80%">
+<div style="font-size: 75%">
 <ul>
 <li>The <strong>cosine squared</strong> measures how well a point is represented by an axis or a set of axes.</li>
 <li>For category <span class="math inline">\(k\)</span> and dimension <span class="math inline">\(s\)</span>:</li>
 </ul>
-<p><span style="font-size: 90%"><span class="math display">\[
-\cos^2_{ks}
+<p><span class="vspace" style="--space: -30px"><span style="font-size: 90%"><span class="math display">\[
+\cos^2_{\color{red}{k}\color{brown}{s}}
 =
-\frac{g_{ks}^{\,2}}
-{\sum_j g_{kj}^{\,2}}.
-\]</span></span></p>
+\frac{g_{\color{red}{k}\color{brown}{s}}^{\,2}}
+{\sum_{\color{brown}{j}} g_{\color{red}{k}\color{brown}{j}}^{\,2}}.
+\]</span></span></span></p>
 <ul>
 <li>High <span class="math inline">\(\cos^2\)</span> means that the displayed dimension represents the category well.</li>
 <li>A category can therefore be:
@@ -1005,339 +1045,46 @@ r_i=\frac{1}{\color{blue}{n}}.
 </section>
 <section class="slide level2">
 
-<h3 id="contribution-vs.-cos2">Contribution vs.&nbsp;<span class="math inline">\(\cos^2\)</span></h3>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div style="font-size: 80%">
-<p><strong>Contribution</strong></p>
-<ul>
-<li class="fragment">Which points help <strong>define the axis</strong>?</li>
-<li class="fragment">Large contribution → important for interpreting the dimension.</li>
-</ul>
+<h3 id="a-practical-interpretation-rule">A practical interpretation rule</h3>
+<div style="font-size: 85%">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./img/MCA_tips.png" class="quarto-figure quarto-figure-center" style="width:75.0%"></p>
+</figure>
 </div>
-<div class="column" style="width:50%;">
-<div style="font-size: 80%">
-<p><strong>Cosine squared</strong></p>
-<ul>
-<li class="fragment">Which points are <strong>well represented</strong> by the displayed axis?</li>
-<li class="fragment">Large <span class="math inline">\(\cos^2\)</span> → reliable visual interpretation.</li>
-</ul>
 </div>
-</div></div><hr><h3 id="a-practical-interpretation-rule">A practical interpretation rule</h3>
-<div style="font-size: 82%">
-<ol type="1">
-<li class="fragment">Look at the <strong>scree plot</strong> to choose dimensions.</li>
-<li class="fragment">Check <strong>contributions</strong> to identify categories that define each dimension.</li>
-<li class="fragment">Check <strong><span class="math inline">\(\cos^2\)</span></strong> before interpreting individual points.</li>
-<li class="fragment">Inspect the MCA map for groups and oppositions.</li>
-<li class="fragment">Use the original data to verify the substantive interpretation.</li>
-</ol>
-</div><section id="mca-with-the-adult-dataset" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="7">
-<h1><span class="header-section-number">7</span> MCA with the Adult Dataset</h1>
-
 </section>
-<section id="mca-with-the-adult-dataset-1" class="slide level2" data-number="7.1">
-<h2><span class="header-section-number">7.1</span> MCA with the Adult Dataset</h2>
+<section class="slide level2">
+
 <h3 id="preparing-categorical-variables">Preparing categorical variables</h3>
-<div style="font-size: 78%">
+<div style="font-size: 85%">
 <ul>
-<li><p>Select several categorical variables.</p></li>
-<li><p>Remove or handle missing/unknown categories before MCA.</p></li>
-<li><p>Keep the variables in categorical form.</p></li>
-<li><p>Example:</p></li>
-<li><p>The goal is not prediction here.</p></li>
-<li><p>The goal is to explore the <strong>multivariate association structure</strong>.</p></li>
-</ul>
-</div>
-<hr>
-<h3 id="creating-the-indicator-matrix">Creating the indicator matrix</h3>
-<div style="font-size: 65%">
-
-</div>
-<hr>
-<h3 id="applying-mca">Applying MCA</h3>
-<div style="font-size: 70%">
-
-</div>
-<hr>
-<h3 id="explained-inertia">Explained inertia</h3>
-<div style="font-size: 65%">
-<div id="095a8931" class="cell" data-execution_count="10">
-<div class="cell-output cell-output-display" data-execution_count="9">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-
-<table class="dataframe caption-top" data-border="1">
-<thead>
-<tr class="header" style="text-align: right;">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Dimension</th>
-<th data-quarto-table-cell-role="th">Eigenvalue</th>
-<th data-quarto-table-cell-role="th">Inertia (%)</th>
-<th data-quarto-table-cell-role="th">Cumulative (%)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>1</td>
-<td>0.556</td>
-<td>47.893</td>
-<td>47.893</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>2</td>
-<td>0.444</td>
-<td>38.314</td>
-<td>86.207</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>3</td>
-<td>0.160</td>
-<td>13.793</td>
-<td>100.000</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>4</td>
-<td>0.000</td>
-<td>0.000</td>
-<td>100.000</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-</div>
-<hr>
-<h3 id="scree-plot">Scree plot</h3>
-<div style="font-size: 62%">
-<div id="86807ca1" class="cell" data-execution_count="11">
-<div class="cell-output cell-output-display">
-<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="c6ec68ab-5f3e-48f8-97a1-82a015e22a56" class="plotly-graph-div" style="height:280px; width:600px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("c6ec68ab-5f3e-48f8-97a1-82a015e22a56")) {                    Plotly.newPlot(                        "c6ec68ab-5f3e-48f8-97a1-82a015e22a56",                        [{"hovertemplate":"Dimension=%{x}\u003cbr\u003eInertia (%)=%{y}\u003cbr\u003etext=%{text}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"","orientation":"v","showlegend":false,"text":{"dtype":"f8","bdata":"MzMzMzPzR0BmZmZmZiZDQJqZmZmZmStAAAAAAAAAAAA="},"textposition":"outside","x":{"dtype":"i1","bdata":"AQIDBA=="},"xaxis":"x","y":{"dtype":"f8","bdata":"nnm0qETyR0AdLl3tNihDQBdhuacRlitAtOG8fgVrczk="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#D1DADE","linecolor":"gray","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2,"gridwidth":1,"linewidth":1,"mirror":true,"showgrid":true,"showline":true},"yaxis":{"automargin":true,"gridcolor":"#D1DADE","linecolor":"gray","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2,"gridwidth":1,"linewidth":1,"mirror":true,"showgrid":true,"showline":true}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Dimension"},"dtick":1},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Inertia (%)"}},"legend":{"tracegroupgap":0},"barmode":"relative","width":600,"height":280},                        {"responsive": true}                    ).then(function(){
-                            
-var gd = document.getElementById('c6ec68ab-5f3e-48f8-97a1-82a015e22a56');
-var x = new MutationObserver(function (mutations, observer) {{
-        var display = window.getComputedStyle(gd).display;
-        if (!display || display === 'none') {{
-            console.log([gd, 'removed!']);
-            Plotly.purge(gd);
-            observer.disconnect();
-        }}
-}});
-
-// Listen for the removal of the full notebook cells
-var notebookContainer = gd.closest('#notebook-container');
-if (notebookContainer) {{
-    x.observe(notebookContainer, {childList: true});
-}}
-
-// Listen for the clearing of the current output cell
-var outputEl = gd.closest('.output');
-if (outputEl) {{
-    x.observe(outputEl, {childList: true});
-}}
-
-                        })                };            </script>        </div>
-</div>
-</div>
-</div>
-<hr>
-<h3 id="category-coordinates">Category coordinates</h3>
-<div style="font-size: 55%">
-<div id="0e1ae180" class="cell" data-execution_count="12">
-<div class="cell-output cell-output-display" data-execution_count="11">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-
-<table class="dataframe caption-top" data-border="1">
-<thead>
-<tr class="header" style="text-align: right;">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Dim 1</th>
-<th data-quarto-table-cell-role="th">Dim 2</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Edu_HS</th>
-<td>1.291</td>
-<td>0.000</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Edu_Univ</th>
-<td>-1.291</td>
-<td>-0.000</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Mar_M</th>
-<td>1.291</td>
-<td>1.826</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Mar_S</th>
-<td>-0.430</td>
-<td>-0.609</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Work_Gov</th>
-<td>-0.430</td>
-<td>0.609</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Work_Pr</th>
-<td>1.291</td>
-<td>-1.826</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-</div>
-<hr>
-<h3 id="mca-category-map">MCA category map</h3>
-<div style="font-size: 58%">
-<div id="f2ff2641" class="cell" data-execution_count="13">
-<div class="cell-output cell-output-display">
-<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="27139ebe-082f-4546-af41-12693f281340" class="plotly-graph-div" style="height:430px; width:850px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("27139ebe-082f-4546-af41-12693f281340")) {                    Plotly.newPlot(                        "27139ebe-082f-4546-af41-12693f281340",                        [{"hovertemplate":"Dim 1=%{x}\u003cbr\u003eDim 2=%{y}\u003cbr\u003eindex=%{text}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers+text","name":"","orientation":"v","showlegend":false,"text":["Edu_HS","Edu_Univ","Mar_M","Mar_S","Work_Gov","Work_Pr"],"x":{"dtype":"f8","bdata":"kTSKy+mn9D+PNIrL6af0v400isvpp\u002fQ\u002ft\u002fBiD42K27\u002fE8GIPjYrbv5c0isvpp\u002fQ\u002f"},"xaxis":"x","y":{"dtype":"f8","bdata":"DWn5hqNOyzzGaLl\u002ffuHRvMXcSBg9Nv0\u002fL5MwEH55478okzAQfnnjP73cSBg9Nv2\u002f"},"yaxis":"y","type":"scatter","textposition":"top center"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#D1DADE","linecolor":"gray","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2,"gridwidth":1,"linewidth":1,"mirror":true,"showgrid":true,"showline":true},"yaxis":{"automargin":true,"gridcolor":"#D1DADE","linecolor":"gray","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2,"gridwidth":1,"linewidth":1,"mirror":true,"showgrid":true,"showline":true}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Dim 1"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Dim 2"}},"legend":{"tracegroupgap":0},"shapes":[{"line":{"color":"gray","dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"},{"line":{"color":"gray","dash":"dash"},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"width":850,"height":430,"showlegend":false},                        {"responsive": true}                    ).then(function(){
-                            
-var gd = document.getElementById('27139ebe-082f-4546-af41-12693f281340');
-var x = new MutationObserver(function (mutations, observer) {{
-        var display = window.getComputedStyle(gd).display;
-        if (!display || display === 'none') {{
-            console.log([gd, 'removed!']);
-            Plotly.purge(gd);
-            observer.disconnect();
-        }}
-}});
-
-// Listen for the removal of the full notebook cells
-var notebookContainer = gd.closest('#notebook-container');
-if (notebookContainer) {{
-    x.observe(notebookContainer, {childList: true});
-}}
-
-// Listen for the clearing of the current output cell
-var outputEl = gd.closest('.output');
-if (outputEl) {{
-    x.observe(outputEl, {childList: true});
-}}
-
-                        })                };            </script>        </div>
-</div>
-</div>
-</div>
-<hr>
-<h3 id="interpreting-the-adult-mca-map">Interpreting the Adult MCA map</h3>
-<div style="font-size: 75%">
-<ul>
-<li class="fragment">Categories located close together indicate similar occurrence patterns.</li>
-<li class="fragment">Categories far from the origin represent more distinctive profiles.</li>
-<li class="fragment">Dimension 1 should be interpreted from the categories with the largest contributions to Dimension 1.</li>
-<li class="fragment">Dimension 2 should be interpreted independently from the categories with the largest contributions to Dimension 2.</li>
-<li class="fragment">The interpretation should be supported by the original frequencies and substantive meaning of the categories.</li>
+<li>Select several categorical variables.</li>
+<li>Remove or handle missing/unknown categories before MCA.</li>
+<li>Keep the variables in categorical form.</li>
+<li>The goal is not prediction here.</li>
+<li>The goal is to explore the <strong>multivariate association structure</strong>.</li>
 </ul>
 </div>
 </section>
-<section id="supplementary-information" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="8">
-<h1><span class="header-section-number">8</span> Supplementary Information</h1>
+<section class="slide level2">
 
-</section>
-<section id="supplementary-information-1" class="slide level2" data-number="8.1">
-<h2><span class="header-section-number">8.1</span> Supplementary Information</h2>
-<h3 id="active-vs-supplementary-categories">Active vs supplementary categories</h3>
-<div style="font-size: 82%">
-<ul>
-<li class="fragment"><strong>Active categories</strong> are used to construct the MCA dimensions.</li>
-<li class="fragment"><strong>Supplementary categories</strong> are projected onto the existing MCA space without determining the axes.</li>
-<li class="fragment">This is useful when we want to interpret the structure using additional information.</li>
-<li class="fragment">Example:
-<ul>
-<li class="fragment">Active variables: <code>education</code>, <code>occupation</code>, <code>workclass</code>, <code>marital.status</code></li>
-<li class="fragment">Supplementary variable: <code>income</code></li>
-</ul></li>
-</ul>
-</div>
-<hr>
-<h3 id="why-use-supplementary-variables">Why use supplementary variables?</h3>
-<div style="font-size: 82%">
-<ul>
-<li class="fragment">Avoid allowing a variable to influence the dimensions while using it to interpret the dimensions.</li>
-<li class="fragment">Add contextual information after the main structure has been established.</li>
-<li class="fragment">Compare groups without rebuilding the MCA.</li>
-<li class="fragment">This is conceptually similar to projecting supplementary observations in PCA/CA.</li>
-</ul>
-</div>
-<hr>
-<h3 id="supplementary-individuals">Supplementary individuals</h3>
-<div style="font-size: 82%">
-<ul>
-<li class="fragment">A new observation can also be projected into the existing MCA space.</li>
-<li class="fragment">Its coordinates are computed using the category coordinates of its observed categories.</li>
-<li class="fragment">The new observation does not change:
-<ul>
-<li class="fragment">the eigenvalues;</li>
-<li class="fragment">the axes;</li>
-<li class="fragment">the coordinates of the active observations.</li>
-</ul></li>
-<li class="fragment">This can be useful for exploratory profiling.</li>
-</ul>
-</div>
-</section>
-<section id="ca-vs-mca-vs-pca" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="9">
-<h1><span class="header-section-number">9</span> CA vs MCA vs PCA</h1>
-
-</section>
-<section id="ca-vs-mca-vs-pca-1" class="slide level2" data-number="9.1">
-<h2><span class="header-section-number">9.1</span> CA vs MCA vs PCA</h2>
 <h3 id="comparing-the-three-methods">Comparing the three methods</h3>
-<div style="font-size: 75%">
+<div style="font-size: 70%">
 <table class="caption-top">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 10%">
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 36%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Method</th>
 <th style="text-align: left;">Data</th>
 <th style="text-align: left;">Main object</th>
-<th style="text-align: left;">Distance / geometry</th>
+<th style="text-align: left;">Dist/Geo</th>
 <th style="text-align: left;">Main goal</th>
 </tr>
 </thead>
@@ -1363,101 +1110,41 @@ if (outputEl) {{
 <td style="text-align: left;"><span class="math inline">\(\chi^2\)</span></td>
 <td style="text-align: left;">Explore multivariate categorical association</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
 </tbody>
 </table>
-</div>
-<div style="font-size: 82%">
 <ul>
 <li class="fragment">PCA works directly with quantitative measurements.</li>
 <li class="fragment">CA starts from a contingency table.</li>
 <li class="fragment">MCA converts several categorical variables into an indicator representation and applies the CA framework.</li>
 </ul>
 </div>
-<hr>
-<h3 id="conceptual-connection">Conceptual connection</h3>
-<div style="font-size: 80%">
-<p><span style="font-size: 110%"><span class="math display">\[
-\boxed{\text{PCA}}
-\quad\longleftrightarrow\quad
-\boxed{\text{CA}}
-\quad\longleftrightarrow\quad
-\boxed{\text{MCA}}
-\]</span></span></p>
-<ul>
-<li>PCA → quantitative variables.</li>
-<li>CA → two-way categorical association.</li>
-<li>MCA → multiple categorical association.</li>
-<li>All three use matrix decomposition to obtain a small number of informative dimensions.</li>
-</ul>
-</div>
-<hr>
-<h3 id="when-should-we-use-mca">When should we use MCA?</h3>
-<div style="font-size: 82%">
-<p>Use MCA when:</p>
-<ul>
-<li class="fragment">most variables are <strong>categorical</strong>;</li>
-<li class="fragment">the objective is <strong>exploration</strong>, not primarily prediction;</li>
-<li class="fragment">we want to visualize associations among many categories;</li>
-<li class="fragment">the number of categories makes direct visualization difficult;</li>
-<li class="fragment">we want a low-dimensional representation of categorical profiles.</li>
-</ul>
-<p>Avoid treating MCA as a replacement for a statistical model when the main objective is causal inference or prediction.</p>
-</div>
 </section>
-<section id="summary" class="title-slide slide level1 center" data-background-color="#345a8b" data-number="10">
-<h1><span class="header-section-number">10</span> Summary</h1>
+<section class="slide level2">
 
-</section>
-<section id="summary-1" class="slide level2" data-number="10.1">
-<h2><span class="header-section-number">10.1</span> Summary</h2>
-<h3 id="what-should-we-remember">What should we remember?</h3>
-<div style="font-size: 80%">
+<h3 id="when-should-we-use-mca">When should we use MCA?</h3>
+<div style="font-size: 85%">
 <ul>
-<li class="fragment"><strong>MCA extends CA to multiple categorical variables.</strong></li>
-<li class="fragment">The data are represented using a <strong>complete disjunctive / indicator table</strong>.</li>
-<li class="fragment">MCA uses the <strong><span class="math inline">\(\chi^2\)</span> geometry</strong> to compare categorical profiles.</li>
-<li class="fragment">SVD provides:
-<ul>
-<li class="fragment">eigenvalues;</li>
-<li class="fragment">individual coordinates;</li>
-<li class="fragment">category coordinates.</li>
-</ul></li>
-<li class="fragment">The MCA map helps reveal:
-<ul>
-<li class="fragment">similar profiles;</li>
-<li class="fragment">associated categories;</li>
-<li class="fragment">contrasting categories;</li>
-<li class="fragment">distinctive observations.</li>
-</ul></li>
-<li class="fragment"><strong>Contribution</strong> tells us which points define an axis.</li>
-<li class="fragment"><strong><span class="math inline">\(\cos^2\)</span></strong> tells us how well a point is represented.</li>
-<li class="fragment">Interpretation should combine the MCA map with the original data.</li>
+<li>most variables are <strong>categorical</strong>;</li>
+<li>the objective is <strong>exploration</strong>, not primarily prediction;</li>
+<li>we want to visualize associations among many categories;</li>
+<li>the number of categories makes direct visualization difficult;</li>
+<li>we want a low-dimensional representation of categorical profiles.</li>
+<li>⚠️ Avoid treating MCA as a replacement for a statistical model when the main objective is causal inference or prediction.</li>
 </ul>
 </div>
-<hr>
-<h3 id="final-interpretation-workflow">Final interpretation workflow</h3>
-<div style="font-size: 82%">
-<ol type="1">
-<li class="fragment"><strong>Prepare</strong> categorical variables.</li>
-<li class="fragment"><strong>Encode</strong> them as a complete disjunctive table.</li>
-<li class="fragment"><strong>Compute</strong> the MCA decomposition.</li>
-<li class="fragment"><strong>Inspect</strong> eigenvalues / inertia.</li>
-<li class="fragment"><strong>Choose</strong> dimensions for visualization.</li>
-<li class="fragment"><strong>Check contributions</strong> to interpret axes.</li>
-<li class="fragment"><strong>Check <span class="math inline">\(\cos^2\)</span></strong> to assess representation quality.</li>
-<li class="fragment"><strong>Visualize</strong> categories and individuals.</li>
-<li class="fragment"><strong>Interpret</strong> groups and associations using the original variables.</li>
-</ol>
-</div>
 </section>
-<section id="yeahhh-party-time." class="slide level2 unlisted unnumbered no-header center" data-background-image="./img/end_page.jpg" data-background-opacity="0.3">
+<section id="yeahhh-party-time." class="slide level2 unlisted unnumbered no-header" data-background-image="./img/end_page.jpg" data-background-opacity="0.3">
 <h2>🥳 Yeahhh! Party Time…. 🥂</h2>
 <p><br> <br> <br> <br> <br> <br> <br> <br></p>
 <h3 id="any-questions">Any questions?</h3>
-</section>
 
-
-</div>
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
