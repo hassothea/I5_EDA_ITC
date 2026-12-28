@@ -1,0 +1,194 @@
+iso3,health_exp_pc,health_exp_gdp,out_of_pocket,uhc_index,doctors,life_expect,under5_mort,maternal_mort,basic_water,pm25,country,region,income
+AFG,low,high,high,low,low,low,high,high,low,high,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income
+AGO,low,low,mid,low,low,low,high,high,low,mid,Angola,Sub-Saharan Africa,Lower middle income
+ALB,mid,mid,high,mid,mid,high,mid,low,mid,mid,Albania,Europe & Central Asia,Upper middle income
+AND,high,high,low,mid,high,high,low,low,high,low,Andorra,Europe & Central Asia,High income
+ARE,high,mid,low,high,high,high,low,low,high,high,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income
+ARG,high,high,mid,high,high,mid,low,mid,high,mid,Argentina,Latin America & Caribbean,Upper middle income
+ARM,mid,high,high,mid,high,mid,mid,mid,high,high,Armenia,Europe & Central Asia,Upper middle income
+ATG,mid,low,low,high,high,high,mid,mid,mid,low,Antigua and Barbuda,Latin America & Caribbean,High income
+AUS,high,high,low,high,high,high,low,low,high,low,Australia,East Asia & Pacific,High income
+AUT,high,high,low,high,high,high,low,low,high,low,Austria,Europe & Central Asia,High income
+AZE,mid,mid,high,mid,high,mid,mid,mid,mid,high,Azerbaijan,Europe & Central Asia,Upper middle income
+BDI,low,mid,mid,low,low,low,high,high,low,high,Burundi,Sub-Saharan Africa,Low income
+BEL,high,high,mid,high,high,high,low,low,high,low,Belgium,Europe & Central Asia,High income
+BEN,low,low,high,low,low,low,high,high,low,high,Benin,Sub-Saharan Africa,Lower middle income
+BFA,low,mid,high,low,low,low,high,high,low,high,Burkina Faso,Sub-Saharan Africa,Low income
+BGD,low,low,high,low,low,mid,high,high,mid,high,Bangladesh,South Asia,Lower middle income
+BGR,high,high,mid,mid,high,mid,low,low,high,mid,Bulgaria,Europe & Central Asia,High income
+BHR,high,low,mid,mid,low,high,mid,low,high,high,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income
+BHS,high,mid,mid,high,mid,mid,mid,mid,high,low,"Bahamas, The",Latin America & Caribbean,High income
+BIH,mid,high,mid,low,mid,high,low,low,mid,high,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income
+BLR,mid,mid,mid,high,high,mid,low,low,high,low,Belarus,Europe & Central Asia,Upper middle income
+BLZ,mid,low,mid,mid,mid,mid,low,mid,mid,mid,Belize,Latin America & Caribbean,Upper middle income
+BOL,mid,mid,mid,mid,mid,mid,mid,high,mid,mid,Bolivia,Latin America & Caribbean,Lower middle income
+BRA,mid,high,mid,high,mid,mid,mid,mid,high,mid,Brazil,Latin America & Caribbean,Upper middle income
+BRB,high,mid,high,high,mid,high,mid,mid,high,low,Barbados,Latin America & Caribbean,High income
+BRN,high,low,low,high,mid,mid,mid,mid,high,low,Brunei Darussalam,East Asia & Pacific,High income
+BTN,low,low,low,mid,low,mid,mid,mid,high,high,Bhutan,South Asia,Lower middle income
+BWA,mid,mid,low,low,low,low,high,high,mid,mid,Botswana,Sub-Saharan Africa,Upper middle income
+CAF,low,high,high,low,low,low,high,high,low,high,Central African Republic,Sub-Saharan Africa,Low income
+CAN,high,high,low,high,mid,high,low,low,mid,low,Canada,North America,High income
+CHE,high,high,mid,high,high,high,low,low,high,low,Switzerland,Europe & Central Asia,High income
+CHL,high,high,high,high,high,high,low,low,high,mid,Chile,Latin America & Caribbean,High income
+CHN,mid,mid,mid,high,mid,high,low,low,mid,high,China,East Asia & Pacific,Upper middle income
+CIV,low,low,mid,low,low,low,high,high,low,high,Cote d'Ivoire,Sub-Saharan Africa,Lower middle income
+CMR,low,low,high,low,low,low,high,high,low,high,Cameroon,Sub-Saharan Africa,Lower middle income
+COD,low,low,high,low,low,low,high,high,low,high,"Congo, Dem. Rep.",Sub-Saharan Africa,Low income
+COG,low,low,mid,low,low,low,high,high,low,high,"Congo, Rep.",Sub-Saharan Africa,Lower middle income
+COL,mid,high,low,high,mid,high,low,mid,mid,mid,Colombia,Latin America & Caribbean,Upper middle income
+COM,low,mid,high,low,low,low,high,high,low,mid,Comoros,Sub-Saharan Africa,Lower middle income
+CPV,mid,mid,mid,mid,low,mid,mid,mid,mid,high,Cabo Verde,Sub-Saharan Africa,Upper middle income
+CRI,high,mid,mid,high,mid,high,mid,mid,high,mid,Costa Rica,Latin America & Caribbean,High income
+CUB,high,high,low,high,high,mid,low,mid,mid,mid,Cuba,Latin America & Caribbean,Upper middle income
+CYP,high,high,low,mid,high,high,low,low,high,mid,Cyprus,Europe & Central Asia,High income
+CZE,high,high,low,high,high,high,low,low,mid,low,Czechia,Europe & Central Asia,High income
+DEU,high,high,low,high,high,high,low,low,high,low,Germany,Europe & Central Asia,High income
+DJI,low,low,mid,low,low,low,high,high,low,high,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income
+DMA,mid,mid,mid,mid,mid,mid,high,mid,mid,low,Dominica,Latin America & Caribbean,Upper middle income
+DNK,high,high,low,high,high,high,low,low,high,low,Denmark,Europe & Central Asia,High income
+DOM,mid,low,mid,mid,mid,mid,high,high,mid,high,Dominican Republic,Latin America & Caribbean,Upper middle income
+DZA,mid,mid,high,mid,mid,high,mid,mid,mid,mid,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income
+ECU,mid,mid,mid,mid,mid,high,mid,mid,mid,low,Ecuador,Latin America & Caribbean,Upper middle income
+EGY,low,low,high,mid,mid,mid,mid,mid,mid,high,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income
+ERI,low,mid,high,low,low,low,high,high,low,high,Eritrea,Sub-Saharan Africa,Low income
+ESP,high,high,mid,high,high,high,low,low,high,low,Spain,Europe & Central Asia,High income
+EST,high,high,mid,high,high,high,low,low,high,low,Estonia,Europe & Central Asia,High income
+ETH,low,low,high,low,low,low,high,high,low,mid,Ethiopia,Sub-Saharan Africa,Low income
+FIN,high,high,low,high,high,high,low,low,high,low,Finland,Europe & Central Asia,High income
+FJI,mid,low,low,mid,low,low,high,mid,mid,low,Fiji,East Asia & Pacific,Upper middle income
+FRA,high,high,low,high,high,high,low,low,high,low,France,Europe & Central Asia,High income
+FSM,mid,high,low,low,mid,low,mid,high,low,low,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income
+GAB,mid,low,low,low,low,low,high,high,low,mid,Gabon,Sub-Saharan Africa,Upper middle income
+GBR,high,high,low,high,high,high,low,low,high,low,United Kingdom,Europe & Central Asia,High income
+GEO,mid,mid,high,mid,high,mid,mid,mid,mid,mid,Georgia,Europe & Central Asia,Upper middle income
+GHA,low,low,mid,low,low,low,high,high,low,high,Ghana,Sub-Saharan Africa,Lower middle income
+GIN,low,low,high,low,low,low,high,high,low,high,Guinea,Sub-Saharan Africa,Lower middle income
+GMB,low,low,mid,low,low,low,high,high,low,high,"Gambia, The",Sub-Saharan Africa,Low income
+GNB,low,high,high,low,low,low,high,high,low,high,Guinea-Bissau,Sub-Saharan Africa,Low income
+GNQ,mid,low,high,low,low,low,high,high,low,high,Equatorial Guinea,Sub-Saharan Africa,Upper middle income
+GRC,high,high,mid,mid,high,high,low,low,high,mid,Greece,Europe & Central Asia,High income
+GRD,mid,mid,high,mid,mid,mid,mid,mid,mid,low,Grenada,Latin America & Caribbean,Upper middle income
+GTM,mid,mid,high,low,mid,mid,mid,mid,mid,high,Guatemala,Latin America & Caribbean,Upper middle income
+GUY,mid,low,mid,mid,mid,low,mid,mid,mid,low,Guyana,Latin America & Caribbean,High income
+HND,mid,high,high,low,mid,mid,mid,mid,mid,mid,Honduras,Latin America & Caribbean,Lower middle income
+HRV,high,mid,low,mid,high,high,low,low,high,mid,Croatia,Europe & Central Asia,High income
+HTI,low,low,high,low,low,low,high,high,low,high,Haiti,Latin America & Caribbean,Lower middle income
+HUN,high,mid,mid,high,high,mid,low,low,high,low,Hungary,Europe & Central Asia,High income
+IDN,low,low,mid,mid,low,mid,mid,high,low,mid,Indonesia,East Asia & Pacific,Upper middle income
+IND,low,low,high,mid,mid,low,high,mid,mid,high,India,South Asia,Lower middle income
+IRL,high,mid,low,high,high,high,low,low,mid,low,Ireland,Europe & Central Asia,High income
+IRN,mid,low,mid,high,mid,high,mid,low,mid,high,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income
+IRQ,mid,mid,high,low,mid,mid,mid,mid,mid,high,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income
+ISL,high,high,low,high,high,high,low,low,high,low,Iceland,Europe & Central Asia,High income
+ISR,high,mid,low,high,high,high,low,low,high,mid,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income
+ITA,high,high,mid,high,high,high,low,low,high,mid,Italy,Europe & Central Asia,High income
+JAM,mid,mid,low,mid,mid,mid,mid,high,low,low,Jamaica,Latin America & Caribbean,Upper middle income
+JOR,mid,mid,high,mid,high,high,mid,mid,high,high,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income
+JPN,high,high,low,high,mid,high,low,low,high,low,Japan,East Asia & Pacific,High income
+KAZ,mid,low,mid,high,high,mid,mid,low,mid,mid,Kazakhstan,Europe & Central Asia,Upper middle income
+KEN,low,low,mid,low,low,low,high,high,low,mid,Kenya,Sub-Saharan Africa,Lower middle income
+KGZ,low,low,high,mid,mid,mid,mid,mid,mid,mid,Kyrgyz Republic,Europe & Central Asia,Lower middle income
+KHM,low,low,high,low,low,mid,mid,high,low,mid,Cambodia,East Asia & Pacific,Lower middle income
+KIR,mid,high,low,low,low,low,high,mid,low,low,Kiribati,East Asia & Pacific,Lower middle income
+KNA,high,mid,high,high,high,high,mid,mid,mid,low,St. Kitts and Nevis,Latin America & Caribbean,High income
+KOR,high,high,mid,high,mid,high,low,low,high,mid,"Korea, Rep.",East Asia & Pacific,High income
+KWT,high,mid,low,high,high,high,low,low,high,high,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income
+LAO,low,low,high,low,low,low,high,high,mid,high,Lao PDR,East Asia & Pacific,Lower middle income
+LBN,mid,low,mid,mid,mid,high,mid,low,mid,high,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income
+LBR,low,high,high,low,low,low,high,high,low,high,Liberia,Sub-Saharan Africa,Low income
+LBY,mid,mid,mid,mid,mid,low,mid,mid,mid,high,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income
+LCA,mid,low,high,mid,high,mid,mid,mid,mid,low,St. Lucia,Latin America & Caribbean,Upper middle income
+LKA,low,low,high,mid,mid,mid,low,mid,low,mid,Sri Lanka,South Asia,Upper middle income
+LSO,low,high,low,low,low,low,high,high,low,mid,Lesotho,Sub-Saharan Africa,Lower middle income
+LTU,high,mid,mid,mid,high,mid,low,low,high,low,Lithuania,Europe & Central Asia,High income
+LUX,high,mid,low,high,high,high,low,low,high,low,Luxembourg,Europe & Central Asia,High income
+LVA,high,high,mid,mid,high,mid,low,mid,mid,low,Latvia,Europe & Central Asia,High income
+MAR,mid,mid,mid,low,mid,mid,mid,mid,mid,mid,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income
+MCO,high,low,low,high,high,high,low,low,high,low,Monaco,Europe & Central Asia,High income
+MDA,mid,mid,mid,mid,high,mid,mid,mid,mid,low,Moldova,Europe & Central Asia,Upper middle income
+MDG,low,low,mid,low,low,low,high,high,low,low,Madagascar,Sub-Saharan Africa,Low income
+MDV,high,high,low,mid,mid,high,low,mid,high,low,Maldives,South Asia,Upper middle income
+MEX,mid,mid,high,high,mid,mid,mid,mid,high,mid,Mexico,Latin America & Caribbean,Upper middle income
+MHL,mid,high,low,mid,mid,mid,high,high,low,low,Marshall Islands,East Asia & Pacific,Upper middle income
+MKD,mid,high,mid,mid,high,mid,low,low,mid,mid,North Macedonia,Europe & Central Asia,Upper middle income
+MLI,low,low,high,low,low,low,high,high,low,high,Mali,Sub-Saharan Africa,Low income
+MLT,high,high,mid,high,high,high,low,low,high,low,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income
+MMR,low,low,high,low,low,low,high,high,low,high,Myanmar,East Asia & Pacific,Lower middle income
+MNE,high,high,mid,mid,mid,mid,low,low,high,mid,Montenegro,Europe & Central Asia,Upper middle income
+MNG,mid,mid,high,mid,high,mid,mid,mid,low,high,Mongolia,East Asia & Pacific,Upper middle income
+MOZ,low,mid,low,low,low,low,high,mid,low,mid,Mozambique,Sub-Saharan Africa,Low income
+MRT,low,low,high,low,low,low,high,high,low,high,Mauritania,Sub-Saharan Africa,Lower middle income
+MUS,mid,mid,high,mid,high,mid,mid,mid,high,low,Mauritius,Sub-Saharan Africa,Upper middle income
+MWI,low,mid,low,low,low,low,high,high,low,mid,Malawi,Sub-Saharan Africa,Low income
+MYS,mid,low,high,high,mid,mid,low,mid,mid,mid,Malaysia,East Asia & Pacific,Upper middle income
+NAM,mid,high,low,mid,low,low,high,high,low,mid,Namibia,Sub-Saharan Africa,Lower middle income
+NER,low,low,high,low,low,low,high,high,low,high,Niger,Sub-Saharan Africa,Low income
+NGA,low,low,high,low,low,low,high,high,low,high,Nigeria,Sub-Saharan Africa,Lower middle income
+NIC,mid,high,high,mid,mid,mid,mid,mid,low,mid,Nicaragua,Latin America & Caribbean,Lower middle income
+NLD,high,high,low,high,high,high,low,low,high,low,Netherlands,Europe & Central Asia,High income
+NOR,high,high,low,high,high,high,low,low,high,low,Norway,Europe & Central Asia,High income
+NPL,low,mid,high,low,mid,mid,high,high,mid,high,Nepal,South Asia,Lower middle income
+NRU,high,high,low,low,mid,high,low,high,mid,low,Naoero,East Asia & Pacific,High income
+NZL,high,high,low,high,high,high,low,low,high,low,New Zealand,East Asia & Pacific,High income
+OMN,mid,low,low,mid,mid,high,mid,low,mid,high,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income
+PAK,low,low,high,low,mid,low,high,high,low,high,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income
+PAN,high,high,high,high,mid,high,mid,mid,mid,mid,Panama,Latin America & Caribbean,High income
+PER,mid,mid,mid,mid,mid,high,mid,mid,mid,mid,Peru,Latin America & Caribbean,Upper middle income
+PHL,mid,mid,high,mid,mid,low,high,mid,mid,mid,Philippines,East Asia & Pacific,Upper middle income
+PLW,high,high,low,mid,mid,high,mid,mid,high,low,Palau,East Asia & Pacific,High income
+PNG,low,low,low,low,low,low,high,high,low,low,Papua New Guinea,East Asia & Pacific,Lower middle income
+POL,high,mid,low,high,high,high,low,low,low,mid,Poland,Europe & Central Asia,High income
+PRK,low,mid,high,mid,high,mid,mid,mid,mid,high,"Korea, Dem. People's Rep.",East Asia & Pacific,Low income
+PRT,high,high,mid,high,high,high,low,low,high,low,Portugal,Europe & Central Asia,High income
+PRY,mid,high,mid,high,high,mid,mid,mid,high,mid,Paraguay,Latin America & Caribbean,Upper middle income
+PSE,mid,high,high,mid,low,low,high,low,mid,mid,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income
+QAT,high,low,low,high,high,high,low,low,high,high,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income
+ROU,high,mid,mid,mid,high,mid,low,low,high,low,Romania,Europe & Central Asia,High income
+RUS,high,mid,mid,high,high,mid,low,low,mid,low,Russian Federation,Europe & Central Asia,High income
+RWA,low,mid,low,low,low,low,high,high,low,high,Rwanda,Sub-Saharan Africa,Low income
+SAU,high,mid,low,high,high,high,low,low,high,high,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income
+SDN,low,low,high,low,low,low,high,high,low,high,Sudan,Sub-Saharan Africa,Low income
+SEN,low,low,high,low,low,low,high,high,low,high,Senegal,Sub-Saharan Africa,Lower middle income
+SGP,high,low,mid,high,mid,high,low,low,high,mid,Singapore,East Asia & Pacific,High income
+SLB,low,mid,low,low,low,low,mid,high,low,low,Solomon Islands,East Asia & Pacific,Lower middle income
+SLE,low,mid,mid,low,low,low,high,high,low,high,Sierra Leone,Sub-Saharan Africa,Low income
+SLV,mid,high,mid,high,mid,mid,low,mid,mid,high,El Salvador,Latin America & Caribbean,Upper middle income
+SMR,high,mid,low,mid,high,high,low,low,high,low,San Marino,Europe & Central Asia,High income
+SOM,low,low,high,low,low,low,high,high,low,mid,"Somalia, Fed. Rep.",Sub-Saharan Africa,Low income
+SRB,mid,mid,mid,mid,high,mid,low,low,mid,mid,Serbia,Europe & Central Asia,Upper middle income
+SSD,low,mid,mid,low,low,low,high,high,low,mid,South Sudan,Sub-Saharan Africa,Low income
+STP,low,low,mid,low,low,mid,mid,mid,low,high,Sao Tome and Principe,Sub-Saharan Africa,Lower middle income
+SUR,mid,mid,low,mid,mid,mid,mid,mid,mid,low,Suriname,Latin America & Caribbean,Upper middle income
+SVK,high,high,mid,mid,high,high,low,low,high,mid,Slovak Republic,Europe & Central Asia,High income
+SVN,high,high,low,high,high,high,low,low,high,mid,Slovenia,Europe & Central Asia,High income
+SWE,high,high,low,high,high,high,low,low,high,low,Sweden,Europe & Central Asia,High income
+SWZ,mid,mid,low,mid,low,low,high,high,low,mid,Eswatini,Sub-Saharan Africa,Lower middle income
+SYC,mid,mid,mid,high,mid,mid,mid,mid,mid,low,Seychelles,Sub-Saharan Africa,High income
+SYR,low,low,high,mid,mid,mid,mid,mid,mid,high,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income
+TCD,low,low,high,low,low,low,high,high,low,high,Chad,Sub-Saharan Africa,Low income
+TGO,low,low,high,low,low,low,high,high,low,high,Togo,Sub-Saharan Africa,Lower middle income
+THA,mid,low,low,high,low,high,mid,mid,high,high,Thailand,East Asia & Pacific,Upper middle income
+TJK,low,mid,high,mid,mid,mid,mid,low,low,high,Tajikistan,Europe & Central Asia,Lower middle income
+TKM,mid,mid,high,high,mid,low,high,low,high,mid,Turkmenistan,Europe & Central Asia,Upper middle income
+TLS,low,mid,low,low,mid,low,high,high,low,mid,Timor-Leste,East Asia & Pacific,Lower middle income
+TON,mid,mid,low,mid,mid,mid,mid,mid,mid,low,Tonga,East Asia & Pacific,Upper middle income
+TTO,high,mid,high,mid,high,low,mid,mid,high,low,Trinidad and Tobago,Latin America & Caribbean,High income
+TUN,mid,high,high,mid,mid,high,mid,mid,mid,mid,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income
+TUR,mid,low,low,mid,mid,mid,low,low,mid,mid,Turkiye,Europe & Central Asia,Upper middle income
+TUV,high,high,low,mid,mid,mid,mid,high,mid,low,Tuvalu,East Asia & Pacific,Upper middle income
+TZA,low,low,mid,low,low,low,high,high,low,mid,Tanzania,Sub-Saharan Africa,Lower middle income
+UGA,low,low,mid,low,low,low,high,high,low,high,Uganda,Sub-Saharan Africa,Low income
+UKR,mid,high,high,high,high,mid,mid,low,mid,low,Ukraine,Europe & Central Asia,Upper middle income
+URY,high,high,low,high,high,mid,low,low,high,mid,Uruguay,Latin America & Caribbean,High income
+USA,high,high,low,high,mid,high,low,low,high,low,United States,North America,High income
+UZB,low,mid,high,high,mid,mid,mid,mid,mid,high,Uzbekistan,Europe & Central Asia,Lower middle income
+VCT,mid,low,mid,high,mid,mid,mid,mid,mid,low,St. Vincent and the Grenadines,Latin America & Caribbean,Upper middle income
+VEN,low,low,mid,mid,mid,mid,mid,high,mid,mid,"Venezuela, RB",Latin America & Caribbean,Lower middle income
+VNM,low,low,mid,mid,mid,mid,mid,mid,mid,mid,Viet Nam,East Asia & Pacific,Upper middle income
+VUT,low,low,low,low,low,low,mid,mid,low,low,Vanuatu,East Asia & Pacific,Lower middle income
+WSM,mid,mid,low,low,low,mid,mid,mid,high,low,Samoa,East Asia & Pacific,Upper middle income
+YEM,low,high,high,low,low,low,high,high,low,high,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income
+ZAF,mid,high,low,mid,low,low,high,high,low,mid,South Africa,Sub-Saharan Africa,Upper middle income
+ZMB,low,low,low,low,low,low,high,mid,low,mid,Zambia,Sub-Saharan Africa,Lower middle income
+ZWE,low,low,mid,low,low,low,high,high,low,mid,Zimbabwe,Sub-Saharan Africa,Lower middle income
